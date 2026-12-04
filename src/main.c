@@ -94,8 +94,6 @@ BOOLEAN FlushBufferBytes(HANDLE File)
 // Helpers for working with .pcapng files.
 // https://github.com/pcapng/pcapng
 
-#pragma warning(disable:4200) // zero-sized array
-
 #define PCAPNG_BLOCKTYPE_SECTION_HEADER  0x0a0d0d0a
 #define PCAPNG_BLOCKTYPE_INTERFACEDESC   0x00000001
 #define PCAPNG_BLOCKTYPE_ENHANCED_PACKET 0x00000006
@@ -151,7 +149,6 @@ struct PCAPNG_ENHANCED_PACKET_BODY {
     unsigned long TimeStampLow;
     unsigned long CapturedLength; // excludes padding
     unsigned long PacketLength;   // excludes padding
-    unsigned char PacketData[0];  // padded to 4 bytes
 };
 struct PCAPNG_BLOCK_OPTION_ENDOFOPT {
     unsigned short Code;          // PCAPNG_OPTIONCODE_ENDOFOPT
